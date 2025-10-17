@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayesha Shahid | Videographer & Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      --glass-bg: rgba(255,255,255,0.05);
+      --accent: #d4a373;
+      --text: #f5f5f5;
+      --muted: #aaa;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 100px 20px 60px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 42px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      animation: fadeDown 1.5s ease;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: var(--muted);
+      margin-top: 8px;
+      display: inline-block;
+      border-right: 2px solid var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 4s steps(30, end) infinite alternate;
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      50% { width: 100%; }
+      100% { width: 0; }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+
+    /* .hero img {
+      width: 100%;
+      max-width: 460px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(212,163,115,0.3);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h2 {
+      font-size: 34px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #d4a373, #f5deb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    } */
+
+    /* ✅ FIXED IMAGE STYLE */
+    .hero img {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover;
+      aspect-ratio: 4 / 5; /* keeps elegant portrait proportion */
+      transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(212,163,115,0.3);
+      opacity: 1;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h2 {
+      font-size: 34px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #d4a373, #f5deb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background: rgba(212,163,115,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 20px rgba(212,163,115,0.4);
+    }
+
+    section {
+      margin-top: 70px;
+    }
+
+    h3 {
+      font-size: 24px;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* ABOUT */
+    .card {
+      background: var(--glass-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 20px rgba(212,163,115,0.2);
+    }
+
+    .skills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      list-style: none;
+    }
+
+    .skills li {
+      background: rgba(212,163,115,0.2);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    /* WORK SECTION */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+      height: 200px;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+
+    .grid h4 {
+      color: var(--accent);
+      margin: 10px 0 6px;
+    }
+
+    .grid p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+    .contact-card {
+      background: var(--glass-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ANIMATION SCROLL */
+    [data-animate] { opacity: 0; transform: translateY(40px); transition: all 0.6s ease; }
+    [data-animate].visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; }
+      .hero-text h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 data-animate>Ayesha Shahid</h1>
+    <p class="subtitle" data-animate>Videographer & Video Editor</p>
+  </header>
+
+  <section class="hero container">
+    <div class="hero-text" data-animate>
+      <h2>Crafting Emotion, Rhythm & Style Through Every Frame</h2>
+      <p>I bring cinematic storytelling to life — capturing emotion, rhythm, and detail that connect audiences to your brand.</p>
+      <a href="#work" class="btn">View My Work</a>
+    </div>
+    <img src="images/WhatsApp Image 2025-10-16 at 11.12.43 PM (3).jpeg" alt="Ayesha working" data-animate>
+  </section>
+
+  
+
+  <section class="about container" data-animate>
+    <div class="card">
+      <h3>About Me</h3>
+      <p>I’m a passionate videographer & video editor with 2+ years of experience creating cinematic stories for fashion, lifestyle, and e-commerce brands. Every frame I craft is minimal, emotional, and impactful.</p>
+      <ul class="skills">
+        <li>Videography</li>
+        <li>Editing</li>
+        <li>Color Grading</li>
+        <li>Transitions</li>
+        <li>Sound Mixing</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- <section class="work container" id="work" data-animate>
+    <h3>Recent Work</h3>
+    <div class="grid">
+      <div class="card">
+        <video controls poster="images/work1.jpg">
+          <source src="images/IMG_3783.MP4" type="video/mp4">
+        </video>
+        <h4>Instagram Reel</h4>
+        <p>Fashion edit for Cotton Passion — cinematic short-form storytelling.</p>
+      </div>
+      <div class="card">
+        <video controls poster="images/work2.jpg">
+          <source src="images/IMG_3782.MP4" type="video/mp4">
+        </video>
+        <h4>Instagram Reel</h4>
+        <p>Amazon-ready visuals with smooth transitions and sound sync.</p>
+      </div>
+      <div class="card">
+        <video controls poster="images/work3.jpg">
+          <source src="images/IMG_3785.MP4" type="video/mp4">
+        </video>
+        <h4>Instagram Reel</h4>
+        <p>Emotion-driven storytelling designed for high engagement.</p>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="work container" id="work" data-animate>
+  <h3>Recent Work</h3>
+  <div class="grid">
+    <div class="card">
+      <video autoplay muted loop playsinline poster="images/work1.jpg">
+        <source src="images/IMG_3783.MP4" type="video/mp4">
+      </video>
+      <h4>Instagram Reel</h4>
+      <p>Fashion edit for Cotton Passion — cinematic short-form storytelling.</p>
+    </div>
+    <div class="card">
+      <video autoplay muted loop playsinline poster="images/work2.jpg">
+        <source src="images/IMG_3782.MP4" type="video/mp4">
+      </video>
+      <h4>Instagram Reel</h4>
+      <p>Amazon-ready visuals with smooth transitions and sound sync.</p>
+    </div>
+    <div class="card">
+      <video autoplay muted loop playsinline poster="images/work3.jpg">
+        <source src="images/IMG_3785.MP4" type="video/mp4">
+      </video>
+      <h4>Instagram Reel</h4>
+      <p>Emotion-driven storytelling designed for high engagement.</p>
+    </div>
+  </div>
+</section>
+
+  <section class="contact container" data-animate>
+    <div class="contact-card">
+      <div>
+        <h3>Let’s Collaborate</h3>
+        <p>Got a project in mind? Let’s bring your vision to life.</p>
+      </div>
+      <div>
+        <a href="mailto:aaiishashahid46@gmail.com">📧 aaiishashahid46@gmail.com</a><br>
+        <a href="tel:+923400517373">📞 +92 340 0517373</a>
+      </div>
+    </div>
+    <p class="copyright">© 2025 Ayesha Shahid. All rights reserved.</p>
+  </section>
+
+  <script>
+    const elements = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+    elements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
